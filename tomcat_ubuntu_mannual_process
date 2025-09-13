@@ -1,0 +1,47 @@
+# Install java#
+=====================================================
+sudo apt install openjdk-17-jdk -y
+
+#Download tomcat tomcat zip file#
+=====================================================
+wget https://dlcdn.apache.org/tomcat/tomcat-10/v10.1.45/bin/apache-tomcat-10.1.45.tar.gz
+
+#unzip# 
+=====================================================
+tar -zxvf apache-tomcat-10.1.45.tar.gz
+
+#update context.xml#
+=====================================================
+cd apache-tomcat-10.1.45/webapps/manager/META-INF/
+
+vi context.xml
+
+<Context antiResourceLocking="false" privileged="true" >
+  <CookieProcessor className="org.apache.tomcat.util.http.Rfc6265CookieProcessor"
+                   sameSiteCookies="strict" />
+  <Valve className="org.apache.catalina.valves.RemoteAddrValve"
+         allow=".*" />
+
+#now update tomcat-users.xml#
+=====================================================
+cd ../../..
+
+cd conf/
+
+vi tomcat-users.xml   #to provide user name pw access admin
+
+#add after line no. 55#
+
+<role rolename="manager-gui" />
+<user username="tomcat" password="tomcat" roles="manager-gui" />
+<role rolename="admin-gui" />
+<role rolename="manager-script" />
+<user username="admin" password="admin" roles="manager-gui,admin-gui,manager-script"/>
+
+#start tomcat server#
+=====================================================
+cd ..
+
+cd bin
+./startup.sh
+
